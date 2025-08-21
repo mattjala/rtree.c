@@ -1,0 +1,29 @@
+name: Test Suite
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang llvm
+    
+    - name: Run tests 10 times
+      run: |
+        cd tests
+        for i in {1..10}; do
+          echo "=== Test run $i/10 ==="
+          ./run.sh
+          echo "Test run $i completed successfully"
+        done
